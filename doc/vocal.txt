@@ -9,9 +9,10 @@ CONTENTS                                                          *vocal-content
     4. Configuration ................... |vocal-configuration|
     5. Usage ........................... |vocal-usage|
     6. Commands ........................ |vocal-commands|
-    7. Transcription Options ........... |vocal-transcription|
-    8. Troubleshooting ................. |vocal-troubleshooting|
-    9. License ......................... |vocal-license|
+    7. Lualine Integration ............. |vocal-lualine|
+    8. Transcription Options ........... |vocal-transcription|
+    9. Troubleshooting ................. |vocal-troubleshooting|
+   10. License ......................... |vocal-license|
 
 ===============================================================================
 1. INTRODUCTION                                               *vocal-introduction*
@@ -129,7 +130,23 @@ In visual mode, transcribed text will replace the selected text.
                         When stopped, the plugin will automatically transcribe the audio
 
 ===============================================================================
-7. TRANSCRIPTION OPTIONS                                    *vocal-transcription*
+7. LUALINE INTEGRATION                                     *vocal-lualine*
+
+vocal.nvim provides a component for lualine that displays the recording status.
+To use it, add 'vocal' to your lualine sections:
+>lua
+    require('lualine').setup({
+      sections = {
+        lualine_x = { 'vocal', 'encoding', 'fileformat', 'filetype' },
+      }
+    })
+<
+
+The component will show a recording indicator (󰑊) with the duration when
+recording is active, and nothing when not recording.
+
+===============================================================================
+8. TRANSCRIPTION OPTIONS                                    *vocal-transcription*
 
 vocal.nvim supports two methods of transcription:
 
@@ -162,7 +179,7 @@ vocal.nvim supports two methods of transcription:
    - large: ~3GB
 
 ===============================================================================
-8. TROUBLESHOOTING                                         *vocal-troubleshooting*
+9. TROUBLESHOOTING                                         *vocal-troubleshooting*
 
 Common issues:
 
@@ -181,7 +198,7 @@ Common issues:
   in your operating system
 
 ===============================================================================
-9. LICENSE                                                        *vocal-license*
+10. LICENSE                                                        *vocal-license*
 
 MIT
 

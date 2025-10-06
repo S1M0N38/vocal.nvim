@@ -171,4 +171,23 @@ end
 --- @return string|nil The active recording filename or nil if not recording.
 function M.get_recording_filename() return recording.active_filename end
 
+--- Gets the current status for use by external plugins like lualine.
+--- @return table|nil Status table with recording state and duration, or nil if not recording
+function M.get_status()
+  if not recording.is_recording() then
+    return nil
+  end
+
+  local duration = 0
+  if recording_start_time then
+    local current_time = vim.loop.hrtime() / 1000000 -- Convert to milliseconds
+    duration = math.floor((current_time - recording_start_time) / 1000) -- Convert to seconds
+  end
+
+  return {
+    recording = true,
+    duration = duration,
+  }
+end
+
 return M

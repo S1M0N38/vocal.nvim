@@ -85,6 +85,20 @@ require("vocal").setup({
 
 In visual mode, transcribed text will replace the selected text.
 
+## Lualine Integration
+
+To show the recording status in your lualine statusline, add the `vocal` component to your lualine configuration:
+
+```lua
+require('lualine').setup({
+  sections = {
+    lualine_x = { 'vocal', 'encoding', 'fileformat', 'filetype' },
+  }
+})
+```
+
+The component will display a recording indicator (󰑊) with the duration when recording is active.
+
 # Installation
 
 
